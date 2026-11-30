@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Anthony Gombert, formateur IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Formateur IA indépendant pour organismes de formation : Claude, ChatGPT et Cowork, sur les tâches réelles des équipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : une colonne éditoriale alignée à gauche, rythmée comme un déroulé de formation (heures en mono, une barre de journée comme pièce maîtresse). */
+:root{
+  --paper:#F3F4F1; --ink:#15171C; --soft:#575C66; --rule:#D5D8D2;
+  --cobalt:#2340D6; --marker:#FFE14D; --marker-ink:#15171C;
+  --prat:#2340D6; --expl:#9AA3C7; --pause:#D5D8D2;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111318; --ink:#E9EAEE; --soft:#A2A7B2; --rule:#2A2E37;
+    --cobalt:#8EA0FF; --marker:#E6C635; --marker-ink:#111318;
+    --prat:#8EA0FF; --expl:#4A5175; --pause:#2A2E37; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111318; --ink:#E9EAEE; --soft:#A2A7B2; --rule:#2A2E37;
+  --cobalt:#8EA0FF; --marker:#E6C635; --marker-ink:#111318;
+  --prat:#8EA0FF; --expl:#4A5175; --pause:#2A2E37; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1040px;margin:0 auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.fill{border-bottom:1.5px dashed var(--soft);color:var(--soft);font-style:normal;white-space:nowrap}
+
+/* En-tête */
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px;color:var(--soft)}
+.hero{padding-block:48px 72px}
+.hero h1{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:clamp(44px,9vw,104px);line-height:.95;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hero p{font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:30ch;margin:32px 0 0;text-wrap:balance}
+mark{background:linear-gradient(transparent 12%,var(--marker) 12%,var(--marker) 88%,transparent 88%);color:var(--marker-ink);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:40px;color:var(--soft)}
+.hero .facts b{color:var(--ink);font-weight:500}
+
+/* Sections */
+section{padding-block:64px;border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;margin-bottom:36px}
+.head .mono{color:var(--soft);text-transform:uppercase}
+h2{font-family:var(--display);font-weight:700;font-stretch:112%;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.body{margin-left:224px;min-width:0}
+.body > p{max-width:62ch;margin:0 0 16px;color:var(--soft)}
+
+/* Barre de journée */
+.day{margin-top:8px}
+.bar{display:flex;height:56px;gap:3px}
+.bar span{display:block;min-width:0}
+.bar .p{background:var(--prat)} .bar .e{background:var(--expl)} .bar .z{background:var(--pause)}
+.bar .lunch{flex:0 0 28px;background:repeating-linear-gradient(135deg,var(--rule) 0 4px,transparent 4px 8px)}
+.ticks{display:flex;justify-content:space-between;color:var(--soft);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;color:var(--soft);font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.big{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:clamp(56px,8vw,88px);line-height:1;letter-spacing:-.03em;color:var(--cobalt)}
+.daytop{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
+.daytop p{max-width:40ch;margin:0 0 8px}
+
+/* Principes */
+.rules{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.rules b{display:block;font-weight:600;margin-bottom:4px}
+.rules span{color:var(--soft)}
+
+/* Missions */
+.mission{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:32px;border-top:1px solid var(--rule)}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .meta{display:flex;flex-direction:column;gap:4px;color:var(--soft)}
+.mission .meta .tool{color:var(--cobalt);font-weight:500}
+.mission h3{font-family:var(--display);font-weight:700;font-stretch:112%;font-size:24px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.mission .who{color:var(--soft);margin:0 0 16px}
+.mission dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 16px;margin:0;max-width:68ch}
+.mission dt{font-family:var(--mono);font-size:13px;color:var(--soft);padding-top:3px}
+.mission dd{margin:0}
+
+
+/* Citations */
+.voices{display:flex;flex-direction:column}
+.voice{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:28px;border-top:1px solid var(--rule)}
+.voice:first-child{border-top:0;padding-top:0}
+.voice .use{font-family:var(--mono);font-size:13px;color:var(--cobalt);text-transform:uppercase;letter-spacing:.04em;padding-top:6px}
+.voice ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.voice blockquote{margin:0;font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:46ch;text-wrap:pretty}
+.voice cite{display:block;margin-top:6px;font-style:normal;font-family:var(--mono);font-size:13px;color:var(--soft)}
+@media (max-width:820px){.voice{grid-template-columns:1fr;gap:10px}}
+
+/* Formats */
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.formats .dur{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:48px;line-height:1;letter-spacing:-.03em}
+.formats h3{font-size:18px;margin:16px 0 6px;font-weight:600}
+.formats p{margin:0;color:var(--soft)}
+
+/* Infos */
+.infos{display:grid;grid-template-columns:200px minmax(0,1fr);margin:0;border-top:1px solid var(--rule)}
+.infos dt,.infos dd{padding-block:16px;border-bottom:1px solid var(--rule);margin:0}
+.infos dt{font-family:var(--mono);font-size:13px;color:var(--soft);padding-top:19px}
+
+/* Contact */
+.contact{padding-block:72px 96px;border-top:1px solid var(--rule)}
+.contact h2{font-size:clamp(32px,5vw,56px);font-stretch:125%;font-weight:800;max-width:18ch}
+.contact .lines{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;font-size:19px}
+
+@media (max-width:820px){
+  .head,.mission,.infos{grid-template-columns:1fr;gap:8px}
+  .body{margin-left:0}
+  .rules,.formats{grid-template-columns:1fr;gap:28px}
+  .mission .meta{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+  .infos dt{padding-bottom:0;border-bottom:0}
+  .infos dd{padding-top:4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar span{transform-origin:left;animation:grow .7s ease-out both}
+  @keyframes grow{from{transform:scaleX(.9);opacity:.6}to{transform:none;opacity:1}}
+}
+</style>
+
+<div class="page">
+  <div class="top mono">
+    <span>Formateur IA indépendant</span>
+    <span>Présentiel et distanciel</span>
+  </div>
+
+  <header class="hero">
+    <h1>Anthony<br>Gombert</h1>
+    <p>Je forme les équipes de vos clients à Claude et ChatGPT <mark>sur leurs propres tâches</mark> : leurs fichiers, leurs outils, ce qui leur prend des heures chaque semaine.</p>
+    <div class="facts mono">
+      <span><b>28</b> salariés formés depuis juillet 2026</span>
+      <span><b>½ j à 3 j</b> par session</span>
+      <span>Programme et évaluations au format Qualiopi fournis</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="head"><span class="mono">La méthode</span><h2>Une journée type, minute par minute</h2></div>
+    <div class="body">
+      <div class="daytop">
+        <div class="big">64 %</div>
+        <p>du temps passé sur le clavier, sur les fichiers et les tâches que les salariés ont chiffrées dans l'audit.</p>
+      </div>
+      <div class="day" role="img" aria-label="Déroulé de 9 h à 17 h 30 : 270 minutes de pratique, 125 minutes d'explication, 25 minutes de pause, plus le déjeuner">
+        <div class="bar">
+          <span class="e" style="flex:30" title="Ouverture, tour de table"></span>
+          <span class="e" style="flex:30" title="Comprendre l'outil"></span>
+          <span class="e" style="flex:20" title="Données et confidentialité"></span>
+          <span class="z" style="flex:10"></span>
+          <span class="p" style="flex:120" title="Atelier 1, bien demander"></span>
+          <span class="lunch"></span>
+          <span class="p" style="flex:75" title="Atelier 2, documents et tableurs"></span>
+          <span class="z" style="flex:15"></span>
+          <span class="p" style="flex:75" title="Atelier 3, mon assistant de poste"></span>
+          <span class="e" style="flex:30" title="Plan d'action"></span>
+          <span class="e" style="flex:15" title="Évaluation"></span>
+        </div>
+        <div class="ticks mono"><span>09:00</span><span>12:30 · 14:00</span><span>17:30</span></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--prat)"></i>Pratique : démo, exercice guidé, exercice autonome</span>
+        <span><i style="background:var(--expl)"></i>Explication et debrief</span>
+        <span><i style="background:var(--pause)"></i>Pause</span>
+      </div>
+      <ul class="rules">
+        <li><b>Je pars de l'audit</b><span>La journée se construit sur les 2 ou 3 tâches qui prennent le plus de temps aux équipes.</span></li>
+        <li><b>Exercices dans leur métier</b><span>Des fichiers fictifs écrits pour leur secteur, pour pratiquer sans exposer de données réelles.</span></li>
+        <li><b>Démos testées la veille</b><span>Sur le même type de compte que les participants, avec un repli prêt si un accès manque.</span></li>
+        <li><b>Données et confidentialité</b><span>Ce qu'on peut confier selon l'abonnement, et comment anonymiser en 30 secondes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="mono">Références</span><h2>Quatre missions récentes</h2></div>
+    <div class="body"><p>Clients anonymisés. Missions réalisées en sous-traitance pour un organisme de formation certifié Qualiopi.</p></div>
+
+    <article class="mission">
+      <div class="meta mono"><span class="tool">Claude Cowork</span><span>1 jour</span><span>Présentiel</span><span>11 salariés</span></div>
+      <div>
+        <h3>Éditeur de logiciels de gestion</h3>
+        <p class="who">Équipe produit : product owners, support applicatif, designers, profils SI.</p>
+        <dl>
+          <dt>Besoin</dt><dd>Faire travailler Claude avec la connaissance du produit, trier les demandes, traiter les tickets support.</dd>
+          <dt>Format</dt><dd>Ateliers par métier sur un univers fictif réaliste : 42 demandes à prioriser, 38 messages support, un écran à auditer.</dd>
+          <dt>Résultat</dt><dd>Chaque salarié repart avec un projet Cowork construit pour son poste.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="mission">
+      <div class="meta mono"><span class="tool">ChatGPT</span><span>2 jours</span><span>Présentiel</span><span>16 salariés</span></div>
+      <div>
+        <h3>Institut de formation du secteur social</h3>
+        <p class="who">Une équipe communication avancée, une équipe de cadres pédagogiques débutants et en partie méfiants.</p>
+        <dl>
+          <dt>Besoin</dt><dd>Planning éditorial, emailing et reporting pour la com ; comptes rendus de commission et synthèses pour la pédagogie.</dd>
+          <dt>Format</dt><dd>Une journée par équipe, cas fictifs du travail social, démo d'automatisation réelle avec Notion et n8n.</dd>
+          <dt>Résultat</dt><dd>Les débutants ont travaillé sur leurs vraies tâches, avec un discours clair sur ce que leur installation permettait. Équipe communication : 4,3/5 au questionnaire de fin.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="mission">
+      <div class="meta mono"><span class="tool">Claude</span><span>½ journée</span><span>Visio</span><span>1 salariée</span></div>
+      <div>
+        <h3>Exploitation agricole certifiée bio</h3>
+        <p class="who">Responsable qualité, quelques jours avant un audit de certification.</p>
+        <dl>
+          <dt>Besoin</dt><dd>Tenir le registre des interventions et le contrôler avant l'audit.</dd>
+          <dt>Format</dt><dd>Atelier sur son propre workflow, avec un exercice à 10 anomalies cachées.</dd>
+          <dt>Résultat</dt><dd>Un assistant opérationnel en fin d'atelier : il transforme une note dictée en ligne de registre et signale les produits interdits en bio. Registre contrôlé avant l'audit.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="mission">
+      <div class="meta mono"><span class="tool">Claude</span><span>2 jours</span><span>Présentiel</span><span>Décembre 2026</span></div>
+      <div>
+        <h3>PME de restauration et de vente en ligne</h3>
+        <p class="who">Équipe de direction de 4 personnes, une trentaine de salariés.</p>
+        <dl>
+          <dt>Besoin</dt><dd>Consolider le chiffre d'affaires de 5 canaux de vente, digitaliser les relevés d'hygiène et les comptes rendus.</dd>
+          <dt>Format</dt><dd>Jour 1 : méthode et connexion des outils. Une semaine pour réunir les exports. Jour 2 : prototypes sur leurs vrais fichiers.</dd>
+          <dt>Résultat</dt><dd><em class="fill">à compléter après le 9 décembre</em></dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="head"><span class="mono">Retours</span><h2>Ce qu’en disent les participants</h2></div>
+    <div class="body"><p>Extraits du questionnaire de fin de formation, institut du secteur social, novembre 2026. Réponses anonymisées.</p></div>
+    <div class="voices">
+      <div class="voice">
+        <span class="use">Automatiser</span>
+        <ul>
+          <li><blockquote>« Automatiser certaines tâches, créer du motion design et des vidéos facilement, connecter ChatGPT avec Notion. »</blockquote><cite>Assistante de communication · 4/5</cite></li>
+          <li><blockquote>« Adapter les skills et ajouter des plugins pour avoir une plateforme IA personnalisée à mes besoins. »</blockquote><cite>Graphiste vidéo · 4/5</cite></li>
+        </ul>
+      </div>
+      <div class="voice">
+        <span class="use">Comptes rendus et supports</span>
+        <ul>
+          <li><blockquote>« Un outil adapté à ma pratique, qui permet de gagner du temps sur certaines tâches. »</blockquote><cite>Cadre pédagogique</cite></li>
+          <li><blockquote>« Créer des supports variés, gagner du temps dans la mise en forme des comptes rendus. »</blockquote><cite>Cadre pédagogique</cite></li>
+        </ul>
+      </div>
+      <div class="voice">
+        <span class="use">Construire ses outils</span>
+        <ul>
+          <li><blockquote>« Ce que je mets en place dès demain : l’application plutôt que le navigateur, la création d’un site web, des outils comme un quiz interactif. »</blockquote><cite>Référente IA · 4/5</cite></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="mono">Formats</span><h2>Trois programmes prêts à déposer</h2></div>
+    <div class="body">
+      <p>Au format Qualiopi, envoyés sur demande et adaptés à votre client sous 48 h, dans votre charte.</p>
+      <div class="formats" style="margin-top:32px">
+        <div><div class="dur">7 h</div><h3>Claude ou ChatGPT au quotidien</h3><p>Pour une équipe qui découvre l'IA ou l'utilise sans méthode. Chacun repart avec un assistant configuré pour son poste.</p></div>
+        <div><div class="dur">14 h</div><h3>De l'usage à l'automatisation</h3><p>Jour 1 méthode et outils, jour 2 construction sur les cas réels : connecteurs, skills, tâches planifiées.</p></div>
+        <div><div class="dur">3 h 30</div><h3>Atelier métier</h3><p>Une tâche précise d'un métier précis, sur les fichiers de l'équipe. En suite d'une formation socle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="mono">Infos pratiques</span><h2>Pour monter une session</h2></div>
+    <dl class="infos">
+      <dt>Tarif</dt><dd>850 € HT la journée, préparation incluse. TVA non applicable, art. 293 B du CGI.</dd>
+      <dt>Disponibilités</dt><dd>En général jusqu’à 3 jours par semaine. Les dates se calent ensemble selon la session.</dd>
+      <dt>Déplacements</dt><dd>Toute la France et à l’étranger, frais sur justificatifs. Distanciel possible.</dd>
+      <dt>Outils</dt><dd>Claude (Pro, Team, Cowork), ChatGPT (Plus, Team), Google Workspace, Microsoft 365, Notion, n8n.</dd>
+      <dt>Livrables</dt><dd>Programme, deck, script formateur, exercices et corrigé, grille d'évaluation des acquis.</dd>
+    </dl>
+  </section>
+
+  <footer class="contact">
+    <h2>Une session IA à pourvoir ?</h2>
+    <div class="lines">
+      <span>hello@agmbt.com</span>
+      <span>+33 7 81 82 73 38</span>
+      <a href="https://www.linkedin.com/in/agmbt/" target="_blank" rel="noopener">linkedin.com/in/agmbt</a>
+    </div>
+  </footer>
+</div>
+</html>
